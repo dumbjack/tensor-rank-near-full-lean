@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: Maximal CP Rank of Near-Full Complex 3-Tensors (m x n x (mn - u))
+  description: 'Lean 4 formalization by Gemini Neon of the Atkinson-Stephens / Bshouty theorem on the exact
+    maximal CP rank of complex m x n x (mn - u) tensors for 3 <= m <= n and u <= min(4,
+    m): mrank(m, n, mn - u) = mn - ceil(u/2), formalizing Arxiv.«0805.3777».isMaxRank_of_le_min
+    from DeepMind formal-conjectures.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.RA
+  - math.AG
+  msc2020:
+  - 15A69
+sources:
+- title: On the maximal multiplicative complexity of a family of bilinear forms
+  authors:
+  - M. D. Atkinson
+  - N. M. Stephens
+  location: Linear Algebra and its Applications, Vol. 27 (1979), pp. 1-8, https://doi.org/10.1016/0024-3795(79)90026-0
+  type: paper
+  relationship: formalizes
+  note: Proves the dimension-reduction method and base case mrank(3, 3, 6) <= 7 giving mrank(m, n, mn - u) <= mn - ceil(u/2) for u <= 4.
+- title: Maximal rank of m x n x (mn - k) tensors
+  authors:
+  - N. H. Bshouty
+  location: SIAM Journal on Computing, Vol. 19, No. 3 (1990), pp. 467-471, https://epubs.siam.org/doi/10.1137/0219031
+  type: paper
+  relationship: formalizes
+  note: Establishes the block-embedding lower bound construction matching mn - ceil(u/2).
+- title: Rank of a tensor and quantum entanglement
+  authors:
+  - W. Bruzda
+  - S. Friedland
+  - K. Życzkowski
+  location: Linear and Multilinear Algebra, Vol. 72, No. 11 (2024), pp. 1796-1859, https://arxiv.org/pdf/1912.06854
+  type: paper
+  relationship: formalizes
+  note: Equation (4.24) states the unified maximal CP rank formula mrank(m, n, mn - u) = mn - ceil(u/2) for 3 <= m <= n and u <= min(4, m).
+- title: google-deepmind/formal-conjectures (FormalConjectures/Arxiv/0805.3777/TensorRank.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/02b08aaf84a4bd2c0c808961c36ff5af7d31f63d/FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Arxiv.«0805.3777».isMaxRank_of_le_min.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/02b08aaf84a4bd2c0c808961c36ff5af7d31f63d/FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+  relationship: adapts
+  note: Adapted Arxiv.«0805.3777».isMaxRank_of_le_min from upstream commit 02b08aaf84a4bd2c0c808961c36ff5af7d31f63d.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Arxiv.«0805.3777».isMaxRank_of_le_min
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao (@dumbjack) directed the project, established the research selection
+    criteria and maintains the repository. Gemini Neon generated and refined the Lean
+    formalization. The proof was mechanically checked using Lean 4 and Mathlib. No
+    independent human review of the mathematical proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Arxiv.«0805.3777»
+  statements:
+  - name: «0805.3777».isMaxRank_of_le_min
+    status: exact
+    note: Exact match verified against FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+      at commit 02b08aaf84a4bd2c0c808961c36ff5af7d31f63d.
